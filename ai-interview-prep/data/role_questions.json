@@ -1,0 +1,1012 @@
+{
+  "questions": [
+    {
+      "id": "ai-rag-design",
+      "family": "ai",
+      "difficulty": "medium",
+      "focus": "RAG / LLM systems",
+      "title": "Design a RAG system for enterprise documents",
+      "prompt": "You need to build a question-answering assistant over a company's internal documents (policies, wikis, PDFs). Design the retrieval-augmented generation pipeline end to end. Cover ingestion, chunking, embeddings, retrieval, prompting, and how you would measure quality.",
+      "tags": ["RAG", "embeddings", "retrieval", "evaluation"],
+      "hints": [
+        "Walk through the pipeline from raw documents to a final answer.",
+        "Retrieval quality usually matters more than prompt tweaks.",
+        "How would you know whether a wrong answer came from retrieval or generation?"
+      ],
+      "criteria": [
+        "Describes ingestion, chunking strategy, embedding model, and vector index",
+        "Explains hybrid retrieval or reranking and metadata filtering",
+        "Addresses grounding, citations, and hallucination mitigation",
+        "Describes offline evaluation (golden set, retrieval recall) and online metrics",
+        "Mentions permissions, freshness, and cost/latency trade-offs"
+      ]
+    },
+    {
+      "id": "ai-eval-llm-feature",
+      "family": "ai",
+      "difficulty": "medium",
+      "focus": "LLM evaluation",
+      "title": "How do you evaluate an LLM feature before launch?",
+      "prompt": "Your team is shipping an LLM-powered customer support assistant. Describe how you would evaluate it before launch and after rollout. Include datasets, metrics, human review, and guardrails.",
+      "tags": ["evaluation", "LLM-as-judge", "guardrails"],
+      "hints": [
+        "Separate offline evaluation from online experimentation.",
+        "Not every dimension is captured by a single score.",
+        "What does a failing sample look like, and who labels it?"
+      ],
+      "criteria": [
+        "Builds a representative golden set including edge cases and adversarial prompts",
+        "Defines multiple metrics: correctness, groundedness, helpfulness, safety",
+        "Discusses LLM-as-judge with calibration against human labels",
+        "Describes online metrics, A/B testing, and feedback loops",
+        "Adds guardrails and a rollback plan"
+      ]
+    },
+    {
+      "id": "ai-finetune-vs-prompt",
+      "family": "ai",
+      "difficulty": "medium",
+      "focus": "Model strategy",
+      "title": "Fine-tuning vs prompting vs RAG",
+      "prompt": "A stakeholder asks why you are not just fine-tuning the model. Explain how you decide between prompting, RAG, and fine-tuning for a given product problem. Give concrete examples of when each is the right tool.",
+      "tags": ["fine-tuning", "RAG", "prompting"],
+      "hints": [
+        "Think about whether the gap is knowledge, behavior, or tone.",
+        "Fine-tuning is good at style and format, not fresh facts.",
+        "Consider data volume, cost, latency, and maintenance."
+      ],
+      "criteria": [
+        "Distinguishes knowledge gaps (RAG), behavior/format gaps (fine-tuning), and task framing (prompting)",
+        "Gives concrete scenarios for each approach",
+        "Discusses data requirements and labeling cost for fine-tuning",
+        "Mentions latency, serving cost, and maintenance trade-offs",
+        "Proposes starting simple and measuring before escalating"
+      ]
+    },
+    {
+      "id": "ai-monitoring",
+      "family": "ai",
+      "difficulty": "medium",
+      "focus": "ML monitoring",
+      "title": "Monitoring a model in production",
+      "prompt": "You own a fraud detection model in production. What do you monitor, how do you detect degradation, and when do you retrain? Discuss data drift, concept drift, and alerting.",
+      "tags": ["monitoring", "drift", "retraining"],
+      "hints": [
+        "You often do not have immediate ground-truth labels.",
+        "Separate input drift, prediction drift, and performance decay.",
+        "What would you page a human for?"
+      ],
+      "criteria": [
+        "Monitors input feature distributions, prediction distributions, and latency",
+        "Discusses delayed labels and proxy metrics for performance",
+        "Distinguishes data drift from concept drift",
+        "Defines alert thresholds and retraining triggers",
+        "Covers backfills, shadow evaluation, and rollback"
+      ]
+    },
+    {
+      "id": "ai-vector-search",
+      "family": "ai",
+      "difficulty": "hard",
+      "focus": "Vector search",
+      "title": "Semantic search over 100M documents",
+      "prompt": "Design a semantic search system over 100 million documents with a p95 latency target of 200ms. Cover embedding generation, index type, sharding, updates, and how you balance recall against latency and cost.",
+      "tags": ["ANN", "vector database", "scalability"],
+      "hints": [
+        "Exact nearest-neighbor search will not meet the latency target.",
+        "Think about approximate nearest neighbor indexes such as HNSW or IVF.",
+        "Documents change; how do you keep the index fresh?"
+      ],
+      "criteria": [
+        "Chooses an ANN index and explains recall/latency/memory trade-offs",
+        "Describes sharding/replication and query fan-out plus merge",
+        "Explains incremental indexing and re-embedding on model upgrades",
+        "Discusses hybrid search with keyword filters and reranking",
+        "Mentions evaluation of retrieval quality and operational cost"
+      ]
+    },
+    {
+      "id": "ai-inference-cost",
+      "family": "ai",
+      "difficulty": "hard",
+      "focus": "Inference optimization",
+      "title": "Cut LLM latency and cost in half",
+      "prompt": "Your LLM feature is too slow and too expensive. Walk through how you would diagnose where time and money go, and list the optimizations you would try in priority order.",
+      "tags": ["latency", "cost", "caching", "batching"],
+      "hints": [
+        "Separate prefill, generation, retrieval, and network overhead.",
+        "Not every request needs the largest model.",
+        "Caching works at several layers."
+      ],
+      "criteria": [
+        "Instruments the pipeline to find the real bottleneck",
+        "Discusses prompt compression, caching, batching, and streaming",
+        "Considers model routing or smaller/distilled models",
+        "Addresses output length limits and structured outputs",
+        "Measures quality impact of each optimization before shipping"
+      ]
+    },
+    {
+      "id": "data-ab-test",
+      "family": "data",
+      "difficulty": "medium",
+      "focus": "Experimentation",
+      "title": "Design and analyze an A/B test",
+      "prompt": "You are testing a new ranking model on a product's home feed. Design the experiment: hypothesis, unit of randomization, metrics, sample size considerations, and how you would analyze the result. Mention common pitfalls.",
+      "tags": ["A/B testing", "statistics", "metrics"],
+      "hints": [
+        "A primary metric plus guardrail metrics helps avoid harmful wins.",
+        "Sample size depends on effect size and variance.",
+        "Peeking and multiple comparisons are easy traps."
+      ],
+      "criteria": [
+        "States a clear hypothesis and primary metric with guardrails",
+        "Chooses an appropriate randomization unit and exposure definition",
+        "Explains power, sample size, and experiment duration",
+        "Discusses novelty effects, seasonality, and multiple testing",
+        "Interprets practical significance, not just p-values"
+      ]
+    },
+    {
+      "id": "data-funnel-sql",
+      "family": "data",
+      "difficulty": "medium",
+      "focus": "SQL / analytics",
+      "title": "Funnel conversion SQL",
+      "prompt": "Given an events table with user_id, event_name, and event_time, write a query that computes the conversion rate from 'view' to 'add_to_cart' to 'purchase' per day. Explain how you handle users who skip steps or perform events out of order.",
+      "tags": ["SQL", "funnels", "windows"],
+      "hints": [
+        "Define what a valid funnel step means before writing SQL.",
+        "Conditional aggregation can compute multiple steps in one pass.",
+        "Time ordering matters for a funnel, not just presence."
+      ],
+      "criteria": [
+        "Defines funnel logic and per-step attribution clearly",
+        "Uses conditional aggregation or window functions correctly",
+        "Handles ordering and users who repeat events",
+        "Explains denominator choices and edge cases",
+        "Mentions performance considerations on large event tables"
+      ]
+    },
+    {
+      "id": "data-overfitting",
+      "family": "data",
+      "difficulty": "easy",
+      "focus": "Modeling",
+      "title": "Detecting and preventing overfitting",
+      "prompt": "Your model performs extremely well on training data but poorly on validation data. Explain what is happening, how you would confirm it, and the techniques you would use to fix it.",
+      "tags": ["modeling", "regularization", "validation"],
+      "hints": [
+        "This is the classic bias-variance trade-off.",
+        "Start with how the data was split.",
+        "Regularization and simpler models are only some of the tools."
+      ],
+      "criteria": [
+        "Explains overfitting in bias-variance terms",
+        "Checks for data leakage and proper validation splits",
+        "Discusses regularization, early stopping, and model complexity",
+        "Mentions more data or better features",
+        "Describes how to monitor the gap between train and validation"
+      ]
+    },
+    {
+      "id": "data-metric-choice",
+      "family": "data",
+      "difficulty": "easy",
+      "focus": "Product analytics",
+      "title": "Choose a success metric",
+      "prompt": "The company is launching a recommendation feature on the product page. How would you define success? Propose a primary metric, supporting metrics, and a counter-metric that would catch harmful side effects.",
+      "tags": ["metrics", "product", "experimentation"],
+      "hints": [
+        "A good metric is sensitive to the change but hard to game.",
+        "Revenue is not always the right primary metric.",
+        "What could get worse if recommendations improve clicks?"
+      ],
+      "criteria": [
+        "Proposes a specific primary metric tied to user value",
+        "Adds supporting metrics across the funnel",
+        "Defines guardrail or counter-metrics",
+        "Explains trade-offs such as short-term clicks vs long-term retention",
+        "Describes how the metric would be measured"
+      ]
+    },
+    {
+      "id": "data-pipeline-debug",
+      "family": "data",
+      "difficulty": "medium",
+      "focus": "Data pipelines",
+      "title": "Debug a broken nightly pipeline",
+      "prompt": "The nightly ETL job that feeds the executive dashboard finished late and produced numbers that look wrong. Walk through how you would investigate, communicate, and prevent a repeat.",
+      "tags": ["ETL", "data quality", "debugging"],
+      "hints": [
+        "Start by determining whether the data is late, incomplete, duplicated, or transformed incorrectly.",
+        "Check upstream schemas and freshness first.",
+        "Communication matters while the dashboard is wrong."
+      ],
+      "criteria": [
+        "Triages freshness, completeness, duplication, and transformation errors",
+        "Checks upstream dependencies and schema changes",
+        "Describes validation tests and row-count/anomaly checks",
+        "Communicates impact and temporary fixes to stakeholders",
+        "Adds monitoring, contracts, or backfill steps to prevent recurrence"
+      ]
+    },
+    {
+      "id": "data-schema-modeling",
+      "family": "data",
+      "difficulty": "medium",
+      "focus": "Data modeling",
+      "title": "Warehouse model for subscriptions",
+      "prompt": "Design a warehouse model for a SaaS subscription business. Analysts need MRR, churn, and cohort retention by plan and region. Explain your fact and dimension tables, grain, and how you handle plan changes and refunds.",
+      "tags": ["warehouse", "star schema", "metrics"],
+      "hints": [
+        "Start by defining the grain of each fact table.",
+        "Slowly changing dimensions matter for plan and region.",
+        "Refunds and upgrades complicate MRR."
+      ],
+      "criteria": [
+        "Defines fact tables and grain for subscriptions and billing events",
+        "Describes dimensions and slowly changing dimension handling",
+        "Explains MRR, churn, and cohort calculations",
+        "Handles upgrades, downgrades, refunds, and proration",
+        "Mentions idempotent loads and data quality checks"
+      ]
+    },
+    {
+      "id": "be-idempotency",
+      "family": "backend",
+      "difficulty": "medium",
+      "focus": "API design",
+      "title": "Design an idempotent payments API",
+      "prompt": "Design an API endpoint for charging a customer that is safe to retry. Explain how clients and servers cooperate to avoid double charges, including failure scenarios and storage considerations.",
+      "tags": ["idempotency", "payments", "API design"],
+      "hints": [
+        "Clients need a way to identify a retried request.",
+        "The server must handle concurrent duplicates, not just sequential ones.",
+        "What do you return for a retry that is still in flight?"
+      ],
+      "criteria": [
+        "Uses an idempotency key with a uniqueness constraint",
+        "Stores request and response state keyed by the idempotency key",
+        "Handles concurrent duplicates with locking or atomic inserts",
+        "Returns the original result on retry and defines key expiry",
+        "Discusses downstream payment-provider idempotency and failure recovery"
+      ]
+    },
+    {
+      "id": "be-job-queue",
+      "family": "backend",
+      "difficulty": "medium",
+      "focus": "Messaging",
+      "title": "Design reliable background jobs",
+      "prompt": "Design a background job system for sending emails and generating reports. Cover enqueueing, workers, retries with backoff, dead-letter queues, and how you prevent duplicate processing.",
+      "tags": ["queues", "retries", "workers"],
+      "hints": [
+        "At-least-once delivery is the usual guarantee.",
+        "Retries need backoff and a maximum attempt count.",
+        "Some jobs are safe to repeat; others need deduplication."
+      ],
+      "criteria": [
+        "Describes queue, workers, and visibility/timeout semantics",
+        "Explains exponential backoff, jitter, and max retries",
+        "Uses a dead-letter queue with alerting and replay tooling",
+        "Prevents duplicate side effects with idempotency or dedupe keys",
+        "Discusses ordering, priority, and monitoring queue depth"
+      ]
+    },
+    {
+      "id": "be-auth",
+      "family": "backend",
+      "difficulty": "medium",
+      "focus": "Auth",
+      "title": "Session cookies vs JWTs",
+      "prompt": "Compare session-based authentication with JWT-based authentication for a web application. Explain revocation, scaling, CSRF/XSS considerations, and which you would choose for a given product.",
+      "tags": ["auth", "security", "cookies"],
+      "hints": [
+        "Stateless tokens trade revocation flexibility for scale.",
+        "Where are tokens stored in the browser, and what attacks does that enable?",
+        "Refresh tokens and short-lived access tokens are a common compromise."
+      ],
+      "criteria": [
+        "Explains server-side session storage vs stateless JWTs",
+        "Discusses revocation and token expiry/refresh strategy",
+        "Covers CSRF for cookies and XSS risk for localStorage",
+        "Mentions signing, rotation, and key management",
+        "Recommends an approach based on product constraints"
+      ]
+    },
+    {
+      "id": "be-n-plus-one",
+      "family": "backend",
+      "difficulty": "medium",
+      "focus": "Performance",
+      "title": "An endpoint got slow after a feature launch",
+      "prompt": "A list endpoint's p95 latency jumped from 80ms to 1.2s after a new feature. Walk through how you would find the cause and fix it. Mention database queries, caching, payload size, and measurement.",
+      "tags": ["performance", "N+1", "profiling"],
+      "hints": [
+        "Measure before changing anything.",
+        "Look at query counts, not just query time.",
+        "Sometimes the fix is fewer bytes over the wire."
+      ],
+      "criteria": [
+        "Uses traces, logs, and query profiling to locate the bottleneck",
+        "Identifies N+1 queries and fixes with joins or batched loading",
+        "Considers indexes, caching, and pagination",
+        "Checks payload size and serialization cost",
+        "Adds performance budgets or regression tests"
+      ]
+    },
+    {
+      "id": "be-saga",
+      "family": "backend",
+      "difficulty": "hard",
+      "focus": "Distributed systems",
+      "title": "Cross-service transaction",
+      "prompt": "A checkout flow creates an order, reserves inventory, and charges payment in three separate services. Explain how you handle failures without a distributed transaction. Compare approaches and their trade-offs.",
+      "tags": ["saga", "outbox", "consistency"],
+      "hints": [
+        "Two-phase commit is not usually the answer at scale.",
+        "Compensating actions must be designed per step.",
+        "Events can be published reliably with a transactional outbox."
+      ],
+      "criteria": [
+        "Describes a saga with compensating actions per step",
+        "Explains retries, idempotency, and ordering of events",
+        "Mentions the transactional outbox or event sourcing",
+        "Discusses partial failure and user-visible states",
+        "Compares orchestration vs choreography trade-offs"
+      ]
+    },
+    {
+      "id": "be-cache-invalidation",
+      "family": "backend",
+      "difficulty": "medium",
+      "focus": "Caching",
+      "title": "Cache invalidation strategy",
+      "prompt": "You want to cache product pages at the application layer. Explain what you would cache, your key design, TTLs, and how updates propagate. How do you avoid serving stale or incorrect data?",
+      "tags": ["caching", "invalidation", "consistency"],
+      "hints": [
+        "The hardest part is knowing when data changed.",
+        "Short TTLs hide bugs but do not fix correctness.",
+        "Versioned keys can make invalidation deterministic."
+      ],
+      "criteria": [
+        "Defines cache keys, granularity, and TTLs",
+        "Explains cache-aside or write-through flows",
+        "Handles invalidation via events, versioning, or explicit deletes",
+        "Discusses stampedes, hot keys, and failure behavior",
+        "Measures hit rate and stale-read impact"
+      ]
+    },
+    {
+      "id": "fe-web-vitals",
+      "family": "frontend",
+      "difficulty": "medium",
+      "focus": "Frontend performance",
+      "title": "Improve Core Web Vitals",
+      "prompt": "A key product page has poor Core Web Vitals scores. Walk through how you would diagnose the problem and improve LCP, CLS, and INP. Be specific about techniques and trade-offs.",
+      "tags": ["performance", "LCP", "CLS", "INP"],
+      "hints": [
+        "Measure in the field (RUM) and in the lab; they answer different questions.",
+        "LCP is often about images, fonts, and blocking resources.",
+        "INP is about responsiveness to user input."
+      ],
+      "criteria": [
+        "Uses field and lab measurement before optimizing",
+        "Addresses LCP with image optimization, preloading, and critical CSS",
+        "Addresses CLS with dimensions and font loading strategy",
+        "Addresses INP by reducing main-thread work and long tasks",
+        "Discusses trade-offs and verifies improvement with real-user data"
+      ]
+    },
+    {
+      "id": "fe-state",
+      "family": "frontend",
+      "difficulty": "medium",
+      "focus": "State management",
+      "title": "State management in a growing React app",
+      "prompt": "A React app has grown messy: data is fetched in multiple places, global state is overused, and bugs come from stale UI. How would you structure state management? Explain server state vs client state and the trade-offs.",
+      "tags": ["React", "state", "data fetching"],
+      "hints": [
+        "Not all state is the same kind of state.",
+        "A cache library changes how you think about fetching.",
+        "Avoid copying server data into global stores unnecessarily."
+      ],
+      "criteria": [
+        "Separates server state from local UI state",
+        "Recommends a data-fetching/cache layer with invalidation",
+        "Explains when global state is justified vs lifting state",
+        "Discusses derived state and avoiding duplication",
+        "Mentions testing and debugging implications"
+      ]
+    },
+    {
+      "id": "fe-a11y-modal",
+      "family": "frontend",
+      "difficulty": "easy",
+      "focus": "Accessibility",
+      "title": "Make a modal accessible",
+      "prompt": "You built a custom modal component. Explain what you need to do to make it accessible and usable with a keyboard and screen reader. Include focus management and ARIA considerations.",
+      "tags": ["accessibility", "ARIA", "keyboard"],
+      "hints": [
+        "Focus should move into the modal when it opens.",
+        "What happens when the user presses Escape or tabs past the end?",
+        "Screen readers need to know it is a dialog and what its title is."
+      ],
+      "criteria": [
+        "Uses a dialog role and accessible name",
+        "Traps focus while open and restores it on close",
+        "Handles Escape and prevents background interaction",
+        "Associates title and description with the dialog",
+        "Tests with keyboard and a screen reader"
+      ]
+    },
+    {
+      "id": "fe-event-loop",
+      "family": "frontend",
+      "difficulty": "medium",
+      "focus": "JavaScript",
+      "title": "Explain the JavaScript event loop",
+      "prompt": "Explain how the JavaScript event loop works. Walk through a concrete example with setTimeout, promises, and a DOM event, and explain why the output order happens.",
+      "tags": ["JavaScript", "event loop", "async"],
+      "hints": [
+        "There is a call stack, a task queue, and a microtask queue.",
+        "Promises use microtasks, timers use macrotasks.",
+        "Microtasks drain before the next render or timer."
+      ],
+      "criteria": [
+        "Explains the call stack, task queue, and microtask queue",
+        "Contrasts microtasks and macrotasks with examples",
+        "Walks through a concrete output-order example correctly",
+        "Connects the model to UI rendering and blocking",
+        "Mentions how long tasks hurt responsiveness"
+      ]
+    },
+    {
+      "id": "fe-rendering",
+      "family": "frontend",
+      "difficulty": "medium",
+      "focus": "Rendering",
+      "title": "SSR vs CSR vs static rendering",
+      "prompt": "Compare client-side rendering, server-side rendering, and static site generation. Explain the trade-offs for performance, SEO, caching, and complexity, and when you would pick each.",
+      "tags": ["SSR", "CSR", "SSG"],
+      "hints": [
+        "Think about time-to-first-content and hydration cost.",
+        "Personalization changes what can be cached.",
+        "Static does not mean you cannot fetch data at runtime."
+      ],
+      "criteria": [
+        "Defines CSR, SSR, and SSG clearly",
+        "Compares time to content, SEO, and caching",
+        "Discusses hydration cost and interactivity",
+        "Gives scenarios suited to each approach",
+        "Mentions hybrid or incremental strategies"
+      ]
+    },
+    {
+      "id": "fs-auth-flow",
+      "family": "fullstack",
+      "difficulty": "medium",
+      "focus": "Auth flow",
+      "title": "End-to-end authentication for a web app",
+      "prompt": "Design authentication for a web app with a frontend, API, and mobile client. Cover login, token storage, refresh, CSRF, and logout/revocation.",
+      "tags": ["auth", "cookies", "security"],
+      "hints": [
+        "Browser and mobile clients have different storage constraints.",
+        "Short-lived access tokens plus refresh tokens are common.",
+        "Logout needs to actually invalidate something."
+      ],
+      "criteria": [
+        "Explains access/refresh token flow and rotation",
+        "Stores browser tokens in HttpOnly cookies with CSRF protection",
+        "Addresses mobile secure storage",
+        "Describes revocation and logout semantics",
+        "Mentions rate limiting and suspicious-login handling"
+      ]
+    },
+    {
+      "id": "fs-realtime",
+      "family": "fullstack",
+      "difficulty": "medium",
+      "focus": "Realtime",
+      "title": "Add real-time notifications",
+      "prompt": "Add real-time notifications to a web application. Explain the transport choice, server architecture, delivery guarantees, and how you scale to many concurrent users.",
+      "tags": ["WebSockets", "realtime", "scaling"],
+      "hints": [
+        "WebSockets are not the only option; consider SSE and polling.",
+        "Stateful connections complicate horizontal scaling.",
+        "Notifications may arrive while the user is offline."
+      ],
+      "criteria": [
+        "Compares WebSockets, SSE, and polling",
+        "Describes connection servers, pub/sub, and fan-out",
+        "Handles reconnect, missed messages, and deduplication",
+        "Discusses auth on the connection and rate limits",
+        "Explains persistence and offline delivery"
+      ]
+    },
+    {
+      "id": "fs-file-upload",
+      "family": "fullstack",
+      "difficulty": "medium",
+      "focus": "File handling",
+      "title": "Design file uploads",
+      "prompt": "Design file uploads for a web app where users upload large images and documents. Cover client-side UX, validation, direct-to-storage uploads, processing, and security.",
+      "tags": ["uploads", "storage", "security"],
+      "hints": [
+        "Proxying large files through your API is often wasteful.",
+        "Signed URLs let clients upload directly to object storage.",
+        "Never trust the file type from the browser."
+      ],
+      "criteria": [
+        "Uses presigned URLs for direct-to-storage uploads",
+        "Validates type and size on both client and server",
+        "Describes async processing such as thumbnails or scanning",
+        "Addresses access control and malware scanning",
+        "Handles retries, progress, and partial failures"
+      ]
+    },
+    {
+      "id": "do-zero-downtime",
+      "family": "devops",
+      "difficulty": "medium",
+      "focus": "Kubernetes",
+      "title": "Zero-downtime deploys",
+      "prompt": "You deploy a service to Kubernetes several times a day. Explain how you achieve zero-downtime deployments, including readiness probes, rolling updates, database migrations, and rollback.",
+      "tags": ["Kubernetes", "deployments", "rollback"],
+      "hints": [
+        "A pod is not ready the moment the process starts.",
+        "Schema changes can break old and new versions at the same time.",
+        "What happens to in-flight requests during a rollout?"
+      ],
+      "criteria": [
+        "Uses readiness/liveness probes and graceful shutdown",
+        "Explains rolling update parameters and surge/unavailable",
+        "Handles backwards-compatible database migrations",
+        "Describes rollback strategy and feature flags",
+        "Mentions monitoring and automated rollback triggers"
+      ]
+    },
+    {
+      "id": "do-incident-triage",
+      "family": "devops",
+      "difficulty": "medium",
+      "focus": "Incident response",
+      "title": "Latency spike in production",
+      "prompt": "Your service's p99 latency suddenly spikes and error rates climb. Walk through your first 15 minutes: what you check, how you communicate, and how you mitigate before finding root cause.",
+      "tags": ["incident", "observability", "SRE"],
+      "hints": [
+        "Mitigate first, then diagnose, if users are impacted.",
+        "Check recent deploys and dependencies early.",
+        "Communication and a single incident lead reduce chaos."
+      ],
+      "criteria": [
+        "Follows a triage sequence: impact, recent changes, dependencies, saturation",
+        "Uses dashboards, traces, and logs to localize the issue",
+        "Describes mitigation such as rollback, failover, or load shedding",
+        "Communicates status and impact to stakeholders",
+        "Plans a blameless postmortem with action items"
+      ]
+    },
+    {
+      "id": "do-iac",
+      "family": "devops",
+      "difficulty": "medium",
+      "focus": "Infrastructure as code",
+      "title": "Structure infrastructure as code",
+      "prompt": "Your team is adopting Terraform for AWS infrastructure across dev, staging, and production. Explain how you would structure the code, manage state, handle secrets, and review changes safely.",
+      "tags": ["Terraform", "IaC", "state"],
+      "hints": [
+        "Remote state with locking is non-negotiable for teams.",
+        "Environment differences should not be copy-pasted modules.",
+        "Plan output is the review artifact."
+      ],
+      "criteria": [
+        "Describes modules, environments, and remote state with locking",
+        "Keeps secrets out of state and code",
+        "Uses plan review and CI checks before apply",
+        "Explains drift detection and state recovery",
+        "Mentions blast-radius reduction and policy as code"
+      ]
+    },
+    {
+      "id": "do-cicd",
+      "family": "devops",
+      "difficulty": "medium",
+      "focus": "CI/CD",
+      "title": "Design a CI/CD pipeline",
+      "prompt": "Design a CI/CD pipeline for a microservice: from pull request to production. Cover tests, build artifacts, environments, deployment strategy, and how you would keep it fast and safe.",
+      "tags": ["CI/CD", "testing", "canary"],
+      "hints": [
+        "Fast feedback on pull requests matters more than exhaustive checks.",
+        "Build once, deploy the same artifact everywhere.",
+        "Canary or staged rollout limits blast radius."
+      ],
+      "criteria": [
+        "Describes stages: lint, unit/integration tests, build, deploy",
+        "Uses immutable artifacts and environment promotion",
+        "Explains canary/blue-green deployment and rollback",
+        "Addresses secrets, approvals, and auditability",
+        "Optimizes pipeline speed with caching and parallelism"
+      ]
+    },
+    {
+      "id": "do-capacity",
+      "family": "devops",
+      "difficulty": "hard",
+      "focus": "Capacity planning",
+      "title": "Prepare for a 10x traffic event",
+      "prompt": "A marketing campaign is expected to send 10x normal traffic next month. Explain how you would prepare the system. Cover load testing, bottlenecks, autoscaling, dependencies, and a go/no-go decision.",
+      "tags": ["capacity", "load testing", "autoscaling"],
+      "hints": [
+        "Your system is only as scalable as its slowest dependency.",
+        "Load tests should resemble real traffic patterns.",
+        "Autoscaling has limits and warm-up time."
+      ],
+      "criteria": [
+        "Creates a load-test plan with realistic traffic and success criteria",
+        "Identifies bottlenecks across app, database, cache, and third parties",
+        "Explains autoscaling policies and pre-warming",
+        "Plans for degradation and load shedding",
+        "Defines a go/no-go review with owners and rollback"
+      ]
+    },
+    {
+      "id": "mo-offline-sync",
+      "family": "mobile",
+      "difficulty": "medium",
+      "focus": "Offline sync",
+      "title": "Offline-first mobile sync",
+      "prompt": "Design offline support for a mobile app that manages tasks. Users can create and edit tasks without a connection. Explain local storage, sync, conflict resolution, and failure handling.",
+      "tags": ["offline", "sync", "mobile"],
+      "hints": [
+        "The local database should be the source of truth while offline.",
+        "Conflicts are inevitable when two devices edit the same item.",
+        "Retries need to be idempotent."
+      ],
+      "criteria": [
+        "Uses a local database and an operation/outbox queue",
+        "Explains sync on reconnect with idempotent operations",
+        "Defines conflict resolution such as last-write-wins or merges",
+        "Handles partial sync failures and retry/backoff",
+        "Discusses data size, migrations, and background limits"
+      ]
+    },
+    {
+      "id": "mo-lifecycle",
+      "family": "mobile",
+      "difficulty": "medium",
+      "focus": "Platform",
+      "title": "App lifecycle and background work",
+      "prompt": "Explain how mobile app lifecycle affects background work. How would you schedule a data refresh that must run periodically without draining the battery or violating platform rules?",
+      "tags": ["iOS", "Android", "background"],
+      "hints": [
+        "Both platforms heavily restrict background execution.",
+        "WorkManager and BGTaskScheduler exist for a reason.",
+        "Battery and user expectations shape the design."
+      ],
+      "criteria": [
+        "Explains foreground, background, and terminated states",
+        "Uses platform schedulers rather than unbounded background threads",
+        "Discusses constraints such as network and charging",
+        "Handles process death and resumability",
+        "Measures battery and performance impact"
+      ]
+    },
+    {
+      "id": "mo-performance",
+      "family": "mobile",
+      "difficulty": "medium",
+      "focus": "Mobile performance",
+      "title": "Slow app startup and janky scrolling",
+      "prompt": "Users complain the app takes several seconds to open and the main feed stutters while scrolling. Explain how you would profile and improve both issues.",
+      "tags": ["performance", "startup", "list rendering"],
+      "hints": [
+        "Startup has cold, warm, and hot paths.",
+        "Off-main-thread work and image decoding are common causes of jank.",
+        "Measure frame times, not just CPU."
+      ],
+      "criteria": [
+        "Profiles cold/warm startup and identifies blocking work",
+        "Defers non-critical initialization",
+        "Optimizes list rendering with recycling and image caching",
+        "Moves expensive work off the main thread",
+        "Adds performance monitoring to catch regressions"
+      ]
+    },
+    {
+      "id": "mo-release",
+      "family": "mobile",
+      "difficulty": "easy",
+      "focus": "Release",
+      "title": "Safe mobile release process",
+      "prompt": "Describe a safe release process for a mobile app. Cover testing, staged rollout, feature flags, crash monitoring, and what you do when a bad build reaches users.",
+      "tags": ["release", "monitoring", "rollout"],
+      "hints": [
+        "You cannot roll back an installed app instantly.",
+        "Staged rollout limits the blast radius.",
+        "Server-side flags can disable broken features."
+      ],
+      "criteria": [
+        "Describes testing and beta channels before release",
+        "Uses staged/phased rollout with crash and ANR thresholds",
+        "Uses feature flags and remote config for risky changes",
+        "Explains monitoring and alerting after release",
+        "Plans hotfix or forced-update strategy for severe issues"
+      ]
+    },
+    {
+      "id": "sec-threat-model",
+      "family": "security",
+      "difficulty": "medium",
+      "focus": "Threat modeling",
+      "title": "Threat model a file-sharing service",
+      "prompt": "Threat model a service where users upload files and share links with others. Identify the main threats, trust boundaries, and mitigations. Use a structured approach.",
+      "tags": ["threat modeling", "STRIDE", "access control"],
+      "hints": [
+        "Start with assets, actors, and trust boundaries.",
+        "STRIDE is one way to structure the analysis.",
+        "Sharing links introduce authorization and enumeration risks."
+      ],
+      "criteria": [
+        "Identifies assets, actors, and trust boundaries",
+        "Enumerates threats such as IDOR, malware upload, link guessing",
+        "Proposes mitigations for each major threat",
+        "Discusses authentication, authorization, and rate limiting",
+        "Prioritizes risks by impact and likelihood"
+      ]
+    },
+    {
+      "id": "sec-owasp",
+      "family": "security",
+      "difficulty": "medium",
+      "focus": "AppSec",
+      "title": "OWASP risks in practice",
+      "prompt": "Pick three OWASP Top 10 risks that are common in web applications. For each, explain how the vulnerability appears in real code and how you would prevent it.",
+      "tags": ["OWASP", "appsec", "injection"],
+      "hints": [
+        "Concrete examples beat a list of category names.",
+        "Injection is not only SQL.",
+        "Access control failures are extremely common."
+      ],
+      "criteria": [
+        "Names three relevant risks with accurate explanations",
+        "Gives realistic code-level or architecture-level examples",
+        "Describes prevention: parameterization, authz checks, encoding",
+        "Mentions testing and secure defaults",
+        "Shows awareness of impact and detection"
+      ]
+    },
+    {
+      "id": "sec-secrets",
+      "family": "security",
+      "difficulty": "medium",
+      "focus": "Secrets",
+      "title": "Manage secrets across environments",
+      "prompt": "How would you manage API keys, database credentials, and signing keys across local development, CI, staging, and production? Cover storage, rotation, least privilege, and incident response for a leak.",
+      "tags": ["secrets", "rotation", "IAM"],
+      "hints": [
+        "Secrets should not live in git, images, or plain env files in production.",
+        "A secret manager is only half the solution; rotation matters.",
+        "Assume a leak will happen and plan for it."
+      ],
+      "criteria": [
+        "Uses a managed secret store with fine-grained access",
+        "Keeps secrets out of source control and build artifacts",
+        "Explains rotation and short-lived credentials",
+        "Describes CI access patterns and least privilege",
+        "Plans detection, revocation, and audit for leaks"
+      ]
+    },
+    {
+      "id": "sec-authz",
+      "family": "security",
+      "difficulty": "medium",
+      "focus": "Authorization",
+      "title": "Prevent broken access control",
+      "prompt": "Users report they can access other users' invoices by changing an ID in the URL. Explain what class of vulnerability this is, how you would fix it, and how you would prevent similar bugs across the codebase.",
+      "tags": ["IDOR", "authorization", "access control"],
+      "hints": [
+        "Authentication is not authorization.",
+        "Never trust an object ID from the client without checking ownership.",
+        "Centralizing authorization rules reduces repeated mistakes."
+      ],
+      "criteria": [
+        "Identifies the issue as IDOR / broken object-level authorization",
+        "Enforces ownership or policy checks server-side on every access",
+        "Avoids relying on unguessable IDs as the only control",
+        "Adds tests and code review patterns for authorization",
+        "Mentions audit logging and detection of abuse"
+      ]
+    },
+    {
+      "id": "sec-credential-leak",
+      "family": "security",
+      "difficulty": "hard",
+      "focus": "Incident response",
+      "title": "A credential leaked to a public repo",
+      "prompt": "A developer accidentally commits a production AWS key to a public repository. Walk through your incident response from detection to recovery. What do you do in the first hour, and what changes afterward?",
+      "tags": ["incident response", "credentials", "cloud"],
+      "hints": [
+        "Assume the key is already compromised.",
+        "Rotate/revoke first, investigate second.",
+        "Deleting the commit is not enough; history and caches persist."
+      ],
+      "criteria": [
+        "Revokes and rotates the credential immediately",
+        "Investigates cloud audit logs for unauthorized use",
+        "Assesses blast radius and notifies as required",
+        "Removes the secret from history and adds scanning/pre-commit checks",
+        "Improves least privilege and short-lived credentials"
+      ]
+    },
+    {
+      "id": "qa-test-strategy",
+      "family": "qa",
+      "difficulty": "medium",
+      "focus": "Test strategy",
+      "title": "Test strategy for a payments feature",
+      "prompt": "Your team is building a new payments feature. Describe the test strategy you would put in place. Cover unit, integration, end-to-end, non-functional testing, and what you would automate first.",
+      "tags": ["test strategy", "payments", "automation"],
+      "hints": [
+        "Risk should drive where you invest testing effort.",
+        "Money movement demands idempotency and failure-path tests.",
+        "Not every test belongs in the UI."
+      ],
+      "criteria": [
+        "Identifies high-risk areas and prioritizes tests accordingly",
+        "Defines unit, integration, contract, and E2E coverage",
+        "Covers failure paths, retries, and idempotency",
+        "Includes security and performance testing",
+        "Explains what to automate vs explore manually"
+      ]
+    },
+    {
+      "id": "qa-flaky-tests",
+      "family": "qa",
+      "difficulty": "medium",
+      "focus": "Automation",
+      "title": "Taming flaky tests",
+      "prompt": "Your CI suite has become flaky and engineers are starting to ignore failures. Explain how you would diagnose flakiness, prioritize fixes, and prevent it from returning.",
+      "tags": ["flaky tests", "CI", "reliability"],
+      "hints": [
+        "Flakiness is usually a signal of a real race or shared state.",
+        "Retries hide problems; use them carefully.",
+        "Quarantine is better than blocking the entire team."
+      ],
+      "criteria": [
+        "Collects flake data and identifies the worst offenders",
+        "Finds root causes such as timing, order dependence, and shared state",
+        "Fixes or quarantines tests with ownership",
+        "Reduces retries and avoids masking failures",
+        "Adds stability checks and monitoring for the suite"
+      ]
+    },
+    {
+      "id": "qa-test-pyramid",
+      "family": "qa",
+      "difficulty": "easy",
+      "focus": "Test pyramid",
+      "title": "Balancing the test pyramid",
+      "prompt": "Explain the test pyramid and how you apply it to a web application. Where does it break down, and how do you decide how many tests of each type to write?",
+      "tags": ["test pyramid", "unit tests", "E2E"],
+      "hints": [
+        "Fast, stable tests should form the base.",
+        "E2E tests are valuable but expensive and brittle.",
+        "The shape depends on the system, not dogma."
+      ],
+      "criteria": [
+        "Defines unit, integration, and E2E tests with examples",
+        "Explains cost, speed, and confidence trade-offs",
+        "Discusses when the pyramid should bend, such as microservices",
+        "Recommends testing behavior over implementation details",
+        "Mentions CI runtime and maintenance as constraints"
+      ]
+    },
+    {
+      "id": "qa-api-testing",
+      "family": "qa",
+      "difficulty": "medium",
+      "focus": "API testing",
+      "title": "Testing an API beyond the happy path",
+      "prompt": "You are asked to test a new REST API. Describe the test cases you would design beyond the happy path. Include validation, auth, idempotency, pagination, and concurrency.",
+      "tags": ["API testing", "edge cases", "security"],
+      "hints": [
+        "Think in categories: input, auth, state, and load.",
+        "What happens when the same request is sent twice?",
+        "Pagination boundaries are a common source of bugs."
+      ],
+      "criteria": [
+        "Tests validation, missing fields, and malformed input",
+        "Covers authentication, authorization, and rate limits",
+        "Checks idempotency and concurrent updates",
+        "Tests pagination, filtering, and boundary values",
+        "Verifies error responses and status codes"
+      ]
+    },
+    {
+      "id": "pm-prioritize",
+      "family": "pm",
+      "difficulty": "medium",
+      "focus": "Prioritization",
+      "title": "Prioritize a crowded roadmap",
+      "prompt": "You have five high-value requests and engineering capacity for two. Walk through how you would prioritize. Name a framework you would use, the inputs you need, and how you communicate the decision to stakeholders.",
+      "tags": ["prioritization", "roadmap", "stakeholders"],
+      "hints": [
+        "Impact, confidence, and effort are a common starting point.",
+        "Strategy should filter requests before scoring.",
+        "Saying no requires a clear rationale and an alternative."
+      ],
+      "criteria": [
+        "Ties prioritization to product strategy and goals",
+        "Uses a framework such as RICE or impact/effort with justification",
+        "Considers dependencies, risk, and opportunity cost",
+        "Explains stakeholder communication and trade-offs",
+        "Defines how success will be measured"
+      ]
+    },
+    {
+      "id": "pm-metrics",
+      "family": "pm",
+      "difficulty": "medium",
+      "focus": "Metrics",
+      "title": "Define success for a new feature",
+      "prompt": "Define success metrics for a new onboarding checklist in a SaaS product. Choose a primary metric, supporting metrics, and counter-metrics. Explain how you would know if it worked.",
+      "tags": ["metrics", "product", "experimentation"],
+      "hints": [
+        "Tie the metric to the behavior change you expect.",
+        "Activation or time-to-value may matter more than clicks.",
+        "What could improve short-term while hurting long-term retention?"
+      ],
+      "criteria": [
+        "Defines a primary metric tied to user value",
+        "Adds supporting metrics across the funnel",
+        "Defines counter-metrics and guardrails",
+        "Explains measurement method and timeframe",
+        "Connects metrics to a decision rule"
+      ]
+    },
+    {
+      "id": "pm-slipping-deadline",
+      "family": "pm",
+      "difficulty": "medium",
+      "focus": "Stakeholders",
+      "title": "A key feature will miss its date",
+      "prompt": "Engineering tells you a committed feature will slip by three weeks, and a customer has been promised the date. How do you handle it? Walk through your actions and communication.",
+      "tags": ["stakeholders", "communication", "scope"],
+      "hints": [
+        "Understand the cause and options before communicating.",
+        "Scope, date, and quality: you can move one or two, not all three.",
+        "Customers handle honest, early communication better than surprises."
+      ],
+      "criteria": [
+        "Gathers facts and explores options with engineering",
+        "Considers scope cuts or phased delivery",
+        "Communicates early with a clear plan and new date",
+        "Manages the customer relationship and expectations",
+        "Captures the process lesson to improve estimates"
+      ]
+    },
+    {
+      "id": "pm-discovery",
+      "family": "pm",
+      "difficulty": "medium",
+      "focus": "Discovery",
+      "title": "Validate a problem before building",
+      "prompt": "A stakeholder wants a new feature urgently. How do you validate that the problem is real and worth solving before committing engineering time? Describe your discovery process and what evidence you would gather.",
+      "tags": ["discovery", "research", "validation"],
+      "hints": [
+        "Start with the problem, not the proposed solution.",
+        "Talk to users and look at behavioral data.",
+        "A cheap experiment can be better than a large build."
+      ],
+      "criteria": [
+        "Reframes the request as a problem statement",
+        "Combines qualitative interviews with quantitative data",
+        "Defines success criteria and assumptions to test",
+        "Proposes a low-cost validation method",
+        "Explains how evidence changes the decision"
+      ]
+    }
+  ]
+}

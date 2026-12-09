@@ -1,0 +1,564 @@
+{
+  "questions": [
+    {
+      "id": "c-two-sum",
+      "category": "coding",
+      "difficulty": "easy",
+      "title": "Find a pair that sums to a target",
+      "prompt": "Given an array of integers and a target value, explain how you would find two numbers that add up to the target and return their indices. Walk through your approach, the time and space complexity, and edge cases you would handle.",
+      "tags": ["arrays", "hash map", "complexity"],
+      "hints": [
+        "Start with the brute-force O(n^2) approach, then improve it.",
+        "Can you trade space for time by remembering values you have already seen?",
+        "Think about duplicate values and when no valid pair exists."
+      ],
+      "criteria": [
+        "Describes a hash map from value to index for an O(n) single pass",
+        "Explains why the complement target - nums[i] is checked before inserting",
+        "States O(n) time and O(n) space complexity",
+        "Handles edge cases: no pair, duplicate values, negative numbers",
+        "Mentions the brute-force O(n^2) baseline and why the hash map is better"
+      ]
+    },
+    {
+      "id": "c-lru-cache",
+      "category": "coding",
+      "difficulty": "medium",
+      "title": "Design an LRU cache",
+      "prompt": "Design and implement an LRU (least recently used) cache with O(1) get and put operations. Describe the data structures you would combine, how eviction works, and how you would test it.",
+      "tags": ["hash map", "linked list", "design"],
+      "hints": [
+        "You need fast lookup and fast reordering at the same time.",
+        "A hash map alone cannot track recency order in O(1).",
+        "Consider a doubly linked list plus a hash map to nodes."
+      ],
+      "criteria": [
+        "Combines a hash map with a doubly linked list for O(1) get and put",
+        "Explains moving a node to the front on access",
+        "Describes evicting the tail node when capacity is exceeded",
+        "Handles updating an existing key and capacity of zero",
+        "Mentions thread safety concerns or testing strategy"
+      ]
+    },
+    {
+      "id": "c-merge-k-sorted",
+      "category": "coding",
+      "difficulty": "medium",
+      "title": "Merge k sorted lists",
+      "prompt": "You are given k sorted linked lists. Explain how to merge them into one sorted list. Compare at least two approaches and state their complexity.",
+      "tags": ["heap", "linked list", "divide and conquer"],
+      "hints": [
+        "Merging two lists at a time is a useful building block.",
+        "A min-heap can keep track of the next smallest element across all lists.",
+        "Compare the heap approach with divide-and-conquer pairwise merging."
+      ],
+      "criteria": [
+        "Describes a min-heap of the current head of each list",
+        "States O(N log k) time where N is total nodes and k is the number of lists",
+        "Mentions the divide-and-conquer pairwise merge alternative",
+        "Handles empty lists and k = 0",
+        "Explains why this is better than concatenating and re-sorting"
+      ]
+    },
+    {
+      "id": "c-longest-substring",
+      "category": "coding",
+      "difficulty": "medium",
+      "title": "Longest substring without repeating characters",
+      "prompt": "Given a string, find the length of the longest substring that contains no repeating characters. Explain your algorithm step by step and give its complexity.",
+      "tags": ["sliding window", "strings"],
+      "hints": [
+        "A brute-force check of all substrings is too slow.",
+        "Maintain a window that is always valid.",
+        "When you see a duplicate, move the left edge past its previous position."
+      ],
+      "criteria": [
+        "Uses a sliding window with a set or last-seen index map",
+        "Explains moving the left pointer when a duplicate appears",
+        "States O(n) time (and O(min(n, alphabet)) space)",
+        "Walks through a concrete example such as 'abcabcbb'",
+        "Handles empty strings and strings with all identical characters"
+      ]
+    },
+    {
+      "id": "c-word-ladder",
+      "category": "coding",
+      "difficulty": "hard",
+      "title": "Word ladder shortest transformation",
+      "prompt": "Given a begin word, an end word, and a dictionary, find the length of the shortest transformation sequence where each step changes exactly one letter and every intermediate word is in the dictionary. Explain your approach and optimize it.",
+      "tags": ["graphs", "BFS", "shortest path"],
+      "hints": [
+        "Think of words as nodes and one-letter differences as edges.",
+        "You need the shortest path in an unweighted graph.",
+        "Generating neighbors naively can be expensive; consider wildcard patterns."
+      ],
+      "criteria": [
+        "Models the problem as an unweighted graph and uses BFS",
+        "Explains building adjacency via wildcard patterns like h*t",
+        "States O(N * L^2) or similar complexity and how to reduce it",
+        "Handles unreachable end words and begin == end",
+        "Mentions bidirectional BFS as an optimization"
+      ]
+    },
+    {
+      "id": "c-tree-levels",
+      "category": "coding",
+      "difficulty": "easy",
+      "title": "Binary tree level-order traversal",
+      "prompt": "Given a binary tree, return its values grouped by level. Explain the traversal, the data structure you use, and the complexity.",
+      "tags": ["trees", "BFS", "queues"],
+      "hints": [
+        "Which traversal visits nodes level by level?",
+        "A queue naturally gives you breadth-first order.",
+        "Track the number of nodes in the queue at the start of each level."
+      ],
+      "criteria": [
+        "Uses BFS with a queue",
+        "Captures the queue size at each level to group values",
+        "States O(n) time and O(w) space where w is max width",
+        "Handles an empty tree",
+        "Mentions the DFS alternative with a depth parameter"
+      ]
+    },
+    {
+      "id": "sd-url-shortener",
+      "category": "system-design",
+      "difficulty": "medium",
+      "title": "Design a URL shortener",
+      "prompt": "Design a URL shortener like bit.ly. Assume it is read-heavy with billions of URLs and hundreds of thousands of redirects per second. Cover the API, data model, key generation, storage, caching, and scaling.",
+      "tags": ["hashing", "caching", "scalability"],
+      "hints": [
+        "Separate the write path (shorten) from the read path (redirect).",
+        "How do you generate short, unique keys without collisions?",
+        "Redirects are extremely read-heavy: what do you cache?"
+      ],
+      "criteria": [
+        "Defines create and redirect APIs with status codes like 301/302",
+        "Explains key generation (counter + base62 or hash + collision handling)",
+        "Chooses a KV store or partitioned SQL schema with an index on short key",
+        "Adds a cache such as Redis for hot URLs",
+        "Discusses read replicas, sharding, rate limiting, and analytics"
+      ]
+    },
+    {
+      "id": "sd-rate-limiter",
+      "category": "system-design",
+      "difficulty": "medium",
+      "title": "Design a distributed rate limiter",
+      "prompt": "Design a rate limiter for an API serving millions of users across many servers. Compare algorithms, explain where state lives, and discuss failure modes.",
+      "tags": ["distributed systems", "Redis", "algorithms"],
+      "hints": [
+        "Compare fixed window, sliding window, token bucket, and leaky bucket.",
+        "Local counters per server are simple but inconsistent.",
+        "What happens if the shared store is unavailable?"
+      ],
+      "criteria": [
+        "Compares at least two algorithms with trade-offs",
+        "Explains a shared store such as Redis with atomic operations",
+        "Discusses per-user and per-endpoint limits and headers like 429",
+        "Addresses race conditions and clock skew",
+        "Covers fail-open vs fail-closed behavior during outages"
+      ]
+    },
+    {
+      "id": "sd-news-feed",
+      "category": "system-design",
+      "difficulty": "hard",
+      "title": "Design a social news feed",
+      "prompt": "Design the news feed for a social network with 10 million users. Users follow others and should see recent posts ranked by relevance. Cover fan-out, storage, ranking, caching, and the read/write trade-offs.",
+      "tags": ["fan-out", "ranking", "feed"],
+      "hints": [
+        "Consider the celebrity problem when a user has millions of followers.",
+        "What does fan-out on write cost compared with fan-out on read?",
+        "Where does ranking happen, and what data does it need?"
+      ],
+      "criteria": [
+        "Explains fan-out on write vs fan-out on read and a hybrid approach",
+        "Describes feed storage such as per-user timelines in Redis or a KV store",
+        "Discusses the celebrity/hot-key problem and mitigations",
+        "Covers ranking signals and a two-stage candidate generation plus ranking pipeline",
+        "Addresses pagination, caching, and consistency trade-offs"
+      ]
+    },
+    {
+      "id": "sd-chat",
+      "category": "system-design",
+      "difficulty": "hard",
+      "title": "Design a real-time chat system",
+      "prompt": "Design a real-time chat application supporting one-to-one and group conversations, delivery receipts, and offline messages. Cover connection management, message storage, fan-out, and ordering.",
+      "tags": ["websockets", "real-time", "messaging"],
+      "hints": [
+        "How do clients receive messages pushed in real time?",
+        "What happens to messages for users who are offline?",
+        "Think about message ordering and idempotency."
+      ],
+      "criteria": [
+        "Uses persistent connections such as WebSockets with a gateway layer",
+        "Explains message storage with per-conversation ordering",
+        "Describes delivery to online users and push/pull for offline users",
+        "Addresses fan-out for group chats and read receipts",
+        "Covers idempotency, retries, and at-least-once delivery"
+      ]
+    },
+    {
+      "id": "sd-distributed-cache",
+      "category": "system-design",
+      "difficulty": "medium",
+      "title": "Design a distributed cache",
+      "prompt": "Design a distributed cache for a high-traffic web service. Explain the eviction policy, key distribution, replication, and how you keep the cache consistent with the database.",
+      "tags": ["caching", "sharding", "consistency"],
+      "hints": [
+        "How do clients decide which node owns a key?",
+        "What happens when a node is added or removed?",
+        "Cache-aside is common, but what about invalidation?"
+      ],
+      "criteria": [
+        "Uses consistent hashing for key distribution",
+        "Explains eviction policies such as LRU and TTL",
+        "Describes cache-aside read/write flow and invalidation",
+        "Discusses replication, hot keys, and stampede protection",
+        "Addresses consistency trade-offs and failure handling"
+      ]
+    },
+    {
+      "id": "sql-second-salary",
+      "category": "sql",
+      "difficulty": "easy",
+      "title": "Find the second-highest salary",
+      "prompt": "Write a SQL query to find the second-highest salary from an Employee table. Explain how your query behaves when there is only one distinct salary or when salaries repeat.",
+      "tags": ["SQL", "subqueries", "ranking"],
+      "hints": [
+        "Think about DISTINCT before ranking.",
+        "A subquery with MAX less than the maximum works.",
+        "OFFSET and LIMIT is another clean option."
+      ],
+      "criteria": [
+        "Uses DISTINCT so duplicate salaries do not break the result",
+        "Provides a correct query using a subquery or LIMIT/OFFSET",
+        "Returns NULL or an empty result for edge cases",
+        "Explains tie handling",
+        "Mentions the DENSE_RANK window function alternative"
+      ]
+    },
+    {
+      "id": "sql-duplicates",
+      "category": "sql",
+      "difficulty": "easy",
+      "title": "Find duplicate emails",
+      "prompt": "Given a Person table with an Email column, write a query that reports every email that appears more than once.",
+      "tags": ["SQL", "GROUP BY", "aggregation"],
+      "hints": [
+        "Group rows by email.",
+        "Filter groups by their count.",
+        "HAVING filters aggregated groups; WHERE does not."
+      ],
+      "criteria": [
+        "Uses GROUP BY email with HAVING COUNT(*) > 1",
+        "Selects only the email column as requested",
+        "Explains the difference between WHERE and HAVING",
+        "Discusses NULL handling in the email column",
+        "Mentions an index on email for performance"
+      ]
+    },
+    {
+      "id": "sql-running-total",
+      "category": "sql",
+      "difficulty": "medium",
+      "title": "Running total per user",
+      "prompt": "Given an Orders table with user_id, order_date, and amount, write a query that returns each order with a running total of that user's amount ordered by date. Explain the window frame.",
+      "tags": ["SQL", "window functions"],
+      "hints": [
+        "SUM() can be used as a window function.",
+        "Partition by user and order by date.",
+        "The default frame may not be what you want: specify ROWS BETWEEN."
+      ],
+      "criteria": [
+        "Uses SUM(amount) OVER (PARTITION BY user_id ORDER BY order_date)",
+        "Specifies a frame such as ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW",
+        "Handles ties in order_date with an additional sort key",
+        "Explains PARTITION BY vs ORDER BY in the window",
+        "Notes that window functions do not collapse rows"
+      ]
+    },
+    {
+      "id": "sql-index",
+      "category": "sql",
+      "difficulty": "medium",
+      "title": "Why is this query slow?",
+      "prompt": "A query filtering on user_id and ordering by created_at is slow on a 50-million-row table. Explain how you would diagnose it and what index you would add. Discuss why column order in a composite index matters.",
+      "tags": ["SQL", "indexes", "performance"],
+      "hints": [
+        "Start with EXPLAIN ANALYZE, not guessing.",
+        "For equality then sort, think composite index.",
+        "Covering indexes can avoid table lookups entirely."
+      ],
+      "criteria": [
+        "Uses EXPLAIN ANALYZE to confirm the plan",
+        "Proposes a composite index on (user_id, created_at)",
+        "Explains the left-most prefix rule for composite indexes",
+        "Discusses covering indexes and avoiding extra table lookups",
+        "Mentions write overhead of indexes and index bloat"
+      ]
+    },
+    {
+      "id": "sql-booking-schema",
+      "category": "sql",
+      "difficulty": "hard",
+      "title": "Hotel booking schema",
+      "prompt": "Design the database schema for a hotel booking system. Rooms can be booked for date ranges, and two guests must never be double-booked into the same room for overlapping dates. Explain your tables, constraints, and how you would prevent race conditions.",
+      "tags": ["SQL", "schema design", "transactions"],
+      "hints": [
+        "Think about what entity represents a room-night.",
+        "Date ranges make uniqueness constraints tricky.",
+        "Concurrent requests need isolation or locking."
+      ],
+      "criteria": [
+        "Normalizes hotels, rooms, guests, and bookings",
+        "Explains overlap detection with start < other_end AND end > other_start",
+        "Prevents double-booking using a unique room-night table or exclusion constraint",
+        "Addresses concurrent bookings with transactions or locks",
+        "Discusses time zones, check-in/out semantics, and cancellation"
+      ]
+    },
+    {
+      "id": "f-rest-graphql",
+      "category": "fundamentals",
+      "difficulty": "easy",
+      "title": "REST vs GraphQL",
+      "prompt": "Compare REST and GraphQL. When would you choose one over the other? Discuss trade-offs in caching, tooling, and API evolution.",
+      "tags": ["APIs", "REST", "GraphQL"],
+      "hints": [
+        "Think about over-fetching and under-fetching.",
+        "HTTP caching is a big REST advantage.",
+        "GraphQL shifts complexity to resolvers and query cost."
+      ],
+      "criteria": [
+        "Explains over-fetching/under-fetching and flexible queries in GraphQL",
+        "Notes REST's natural fit with HTTP caching and CDNs",
+        "Discusses schema evolution and versioning differences",
+        "Mentions GraphQL complexity: N+1 queries, query cost limits, auth",
+        "Gives a concrete scenario for choosing each"
+      ]
+    },
+    {
+      "id": "f-tcp-udp",
+      "category": "fundamentals",
+      "difficulty": "easy",
+      "title": "TCP vs UDP",
+      "prompt": "Explain the differences between TCP and UDP and give examples of when each is the right choice.",
+      "tags": ["networking", "protocols"],
+      "hints": [
+        "Ordering, reliability, and connection setup are the key differences.",
+        "What do video calls and DNS actually need?",
+        "Think about head-of-line blocking."
+      ],
+      "criteria": [
+        "Contrasts connection-oriented reliable delivery with connectionless datagrams",
+        "Mentions ordering, retransmission, flow/congestion control in TCP",
+        "Gives appropriate examples: HTTP/DB/email vs DNS/video/games",
+        "Discusses head-of-line blocking and latency trade-offs",
+        "Notes QUIC as a modern middle ground"
+      ]
+    },
+    {
+      "id": "f-hashmap",
+      "category": "fundamentals",
+      "difficulty": "easy",
+      "title": "How does a hash map work internally?",
+      "prompt": "Explain how a hash map works under the hood. Cover hashing, collisions, resizing, and average vs worst-case complexity.",
+      "tags": ["data structures", "hashing"],
+      "hints": [
+        "What happens when two keys hash to the same bucket?",
+        "Load factor drives resizing.",
+        "Worst-case behavior depends on collision resolution."
+      ],
+      "criteria": [
+        "Describes hashing a key to a bucket index",
+        "Explains collision handling via chaining or open addressing",
+        "Discusses load factor and resizing/rehashing",
+        "States average O(1) and worst-case O(n)",
+        "Mentions hash quality, ordering guarantees, and thread safety"
+      ]
+    },
+    {
+      "id": "f-acid",
+      "category": "fundamentals",
+      "difficulty": "medium",
+      "title": "Explain ACID",
+      "prompt": "Explain the ACID properties of database transactions with a concrete example for each. Then describe a scenario where weaker guarantees might be acceptable.",
+      "tags": ["databases", "transactions"],
+      "hints": [
+        "Atomicity is all-or-nothing.",
+        "Consistency ties to constraints; isolation to concurrent visibility.",
+        "Think about a bank transfer."
+      ],
+      "criteria": [
+        "Defines atomicity, consistency, isolation, durability with examples",
+        "Uses a transfer or booking example tying the properties together",
+        "Explains isolation levels and anomalies like dirty reads",
+        "Describes durability via WAL or fsync",
+        "Gives a case where BASE/eventual consistency is acceptable"
+      ]
+    },
+    {
+      "id": "f-thread-process",
+      "category": "fundamentals",
+      "difficulty": "medium",
+      "title": "Processes, threads, and concurrency",
+      "prompt": "Explain the difference between a process and a thread. Then compare concurrency and parallelism, and describe problems that arise when threads share state.",
+      "tags": ["operating systems", "concurrency"],
+      "hints": [
+        "What is shared and what is private?",
+        "Concurrency is about dealing with many things; parallelism about doing them at once.",
+        "Shared mutable state leads to races."
+      ],
+      "criteria": [
+        "Explains processes have separate memory while threads share it",
+        "Contrasts concurrency with parallelism with examples",
+        "Describes race conditions due to shared mutable state",
+        "Mentions locks, atomics, and deadlocks as trade-offs",
+        "Mentions the GIL or language-specific concurrency models where relevant"
+      ]
+    },
+    {
+      "id": "f-caching",
+      "category": "fundamentals",
+      "difficulty": "medium",
+      "title": "HTTP caching and CDNs",
+      "prompt": "Explain how HTTP caching works. Cover Cache-Control, ETag, and how a CDN fits in. Describe a strategy for a page with both static assets and personalized data.",
+      "tags": ["web", "caching", "CDN"],
+      "hints": [
+        "Freshness vs validation are two different mechanisms.",
+        "Hashed asset filenames allow long max-age.",
+        "Personalized data should not be cached publicly."
+      ],
+      "criteria": [
+        "Explains Cache-Control directives like max-age, no-store, private, s-maxage",
+        "Describes ETag/If-None-Match and 304 revalidation",
+        "Explains CDN edge caching and cache keys",
+        "Proposes immutable hashed assets with long TTLs",
+        "Keeps personalized responses out of shared caches and discusses invalidation"
+      ]
+    },
+    {
+      "id": "b-conflict",
+      "category": "behavioral",
+      "difficulty": "easy",
+      "title": "A disagreement with a teammate",
+      "prompt": "Tell me about a time you disagreed with a teammate about a technical decision. What was the situation, what did you do, and what was the outcome?",
+      "tags": ["collaboration", "conflict", "STAR"],
+      "hints": [
+        "Use the STAR structure: situation, task, action, result.",
+        "Focus on how you separated the idea from the person.",
+        "Show that you can disagree and commit."
+      ],
+      "criteria": [
+        "Uses a specific, concrete situation with context",
+        "Explains both perspectives fairly",
+        "Describes how data or a prototype resolved the disagreement",
+        "Shows listening and disagree-and-commit behavior",
+        "States a concrete outcome and what was learned"
+      ]
+    },
+    {
+      "id": "b-deadline",
+      "category": "behavioral",
+      "difficulty": "easy",
+      "title": "Shipping under a tight deadline",
+      "prompt": "Describe a time you had to deliver something under a very tight deadline. How did you prioritize, communicate, and what did you cut?",
+      "tags": ["prioritization", "communication", "STAR"],
+      "hints": [
+        "Be honest about scope cuts, not heroics.",
+        "Who did you communicate with and when?",
+        "End with the actual business result."
+      ],
+      "criteria": [
+        "Describes the deadline and constraints clearly",
+        "Explains prioritization against user/business impact",
+        "Shows proactive communication with stakeholders",
+        "Names specific scope cuts or technical shortcuts and their risks",
+        "Ends with a measurable outcome and lesson"
+      ]
+    },
+    {
+      "id": "b-incident",
+      "category": "behavioral",
+      "difficulty": "medium",
+      "title": "A production incident you caused",
+      "prompt": "Tell me about a production incident that you caused or contributed to. Walk through detection, mitigation, communication, and the follow-up.",
+      "tags": ["ownership", "incident response", "STAR"],
+      "hints": [
+        "Own it without excessive self-blame.",
+        "Separate mitigation from root cause.",
+        "What systemic change prevented a repeat?"
+      ],
+      "criteria": [
+        "Takes clear ownership of their part",
+        "Describes detection and mitigation steps in order",
+        "Explains communication with users and stakeholders",
+        "Identifies root cause using evidence, not guesswork",
+        "Shows a concrete follow-up such as a test, alert, or process change"
+      ]
+    },
+    {
+      "id": "b-disagree-senior",
+      "category": "behavioral",
+      "difficulty": "medium",
+      "title": "Disagreeing with a senior engineer",
+      "prompt": "Tell me about a time you disagreed with a senior engineer or manager. How did you raise the concern, and what happened?",
+      "tags": ["influence", "communication", "STAR"],
+      "hints": [
+        "Focus on evidence and framing, not being right.",
+        "Show respect for their experience.",
+        "What did you do when the final call went against you?"
+      ],
+      "criteria": [
+        "Describes the technical disagreement concretely",
+        "Explains how they raised concerns with evidence or a small experiment",
+        "Shows respect and active listening",
+        "Describes the decision and how they handled either outcome",
+        "Reflects on what they would do differently"
+      ]
+    },
+    {
+      "id": "b-learn",
+      "category": "behavioral",
+      "difficulty": "easy",
+      "title": "Learning something new quickly",
+      "prompt": "Describe a time you had to learn a new technology or domain quickly to deliver results. How did you approach it and what did you build?",
+      "tags": ["learning", "growth", "STAR"],
+      "hints": [
+        "Be specific about the time pressure and the gap.",
+        "Explain your learning method, not just the outcome.",
+        "Mention how you validated your understanding."
+      ],
+      "criteria": [
+        "Names a concrete technology or domain and the time frame",
+        "Describes a deliberate learning strategy (docs, prototypes, mentors)",
+        "Shows how learning translated into shipped work",
+        "Explains how they validated correctness or sought review",
+        "Reflects on transferable lessons"
+      ]
+    },
+    {
+      "id": "b-mentor",
+      "category": "behavioral",
+      "difficulty": "easy",
+      "title": "Mentoring or unblocking someone",
+      "prompt": "Tell me about a time you helped a teammate grow or unblocked them. What did you do and what changed?",
+      "tags": ["mentoring", "teamwork", "STAR"],
+      "hints": [
+        "Prefer questions and guidance over taking over their work.",
+        "Show the impact on the person and the team.",
+        "Demonstrate patience and context-sharing."
+      ],
+      "criteria": [
+        "Describes the teammate's challenge specifically",
+        "Explains how they diagnosed what help was needed",
+        "Shows guidance rather than doing the work for them",
+        "Describes the improvement in the teammate's output or confidence",
+        "Connects the story to team-level impact"
+      ]
+    }
+  ]
+}

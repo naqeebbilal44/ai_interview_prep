@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Interview Prep — AI mock interviews for your target role</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1119'/%3E%3Ctext x='32' y='41' font-family='monospace' font-size='22' fill='%237ee787' text-anchor='middle'%3E%3C/%3E%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&lt;/&gt;</span>
+      <div>
+        <h1>AI Interview Prep</h1>
+        <p>AI mock interviews for your target role</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="provider" id="providerBadge" title="AI provider">Connecting…</span>
+      <button class="btn ghost small" id="newSessionBtn">New session</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2>Target role</h2>
+        <label class="field">
+          <span>I'm interviewing for</span>
+          <select id="roleSelect"></select>
+        </label>
+        <label class="field hidden" id="customRoleField">
+          <span>Custom role</span>
+          <input id="customRoleInput" type="text" maxlength="80" placeholder="e.g. AI Engineer — NLP" />
+        </label>
+        <label class="field">
+          <span>Difficulty</span>
+          <select id="difficultySelect">
+            <option value="">Any difficulty</option>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Questions in this session</span>
+          <select id="sessionLengthSelect">
+            <option value="3">3 questions</option>
+            <option value="5" selected>5 questions</option>
+            <option value="10">10 questions</option>
+          </select>
+        </label>
+        <button class="btn primary block" id="startBtn">Start practice</button>
+        <p class="micro" id="catalogHint">Questions are tailored to the role you choose.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Progress</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <b id="statTotal">0</b>
+            <span>answered</span>
+          </div>
+          <div class="stat">
+            <b id="statAvg">–</b>
+            <span>avg score</span>
+          </div>
+        </div>
+        <div class="role-stats" id="roleStats"></div>
+      </section>
+
+      <section class="panel history-panel">
+        <div class="panel-head">
+          <h2>Recent attempts</h2>
+          <button class="link" id="clearHistoryBtn">clear</button>
+        </div>
+        <ul class="history" id="historyList">
+          <li class="history-empty">No attempts yet.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <section class="empty-state" id="emptyState">
+        <div class="empty-graphic" aria-hidden="true">?</div>
+        <h2>Practice for the role you want</h2>
+        <p>
+          Choose a role like AI Engineer or Data Scientist — or type your own. You'll get realistic
+          questions for that job, then a scored review with strengths, gaps, and a model answer.
+        </p>
+        <div class="empty-points">
+          <span>Any role, including custom</span>
+          <span>AI-written questions</span>
+          <span>Tracks progress by role</span>
+        </div>
+      </section>
+
+      <section class="loading-state hidden" id="loadingState">
+        <div class="loader-ring" aria-hidden="true"></div>
+        <h2>Preparing your interview</h2>
+        <p id="loadingText">Writing realistic questions…</p>
+        <span class="loading-sub">This can take a few seconds the first time.</span>
+      </section>
+
+      <section class="question-card hidden" id="questionCard">
+        <div class="meta-row">
+          <span class="pill role-pill" id="qRole">Role</span>
+          <span class="pill" id="qFocus">Focus</span>
+          <span class="pill difficulty" id="qDifficulty">medium</span>
+          <span class="pill progress-pill" id="qProgress">Question 1 of 5</span>
+          <span class="timer" id="qTimer">00:00</span>
+        </div>
+        <h2 id="qTitle">Question title</h2>
+        <p class="prompt" id="qPrompt">Question prompt</p>
+        <div class="tags" id="qTags"></div>
+
+        <div class="hint-box hidden" id="hintBox">
+          <span class="hint-label">Hint</span>
+          <p id="hintText"></p>
+        </div>
+
+        <div class="help-box hidden" id="helpBox">
+          <span class="help-label">Coach guidance</span>
+          <p class="help-encouragement" id="helpEncouragement"></p>
+          <ul class="help-list" id="helpList"></ul>
+          <p class="help-next" id="helpNext"></p>
+          <button class="btn ghost help-answer-btn hidden" id="helpAnswerBtn" type="button">
+            Show a model answer
+          </button>
+          <div class="help-answer hidden" id="helpAnswer">
+            <span class="help-label">One strong answer</span>
+            <p class="help-answer-text" id="helpAnswerText"></p>
+          </div>
+        </div>
+
+        <label class="answer-label" for="answerInput">
+          Your answer <span>— explain your thinking, trade-offs, and edge cases</span>
+        </label>
+        <textarea id="answerInput" rows="9" placeholder="Type your answer here. Aim for 120+ words and structure it like you would in a real interview…"></textarea>
+        <div class="answer-footer">
+          <span class="word-count" id="wordCount">0 words</span>
+          <span class="kbd-hint">⌘ / Ctrl + Enter to submit</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="submitBtn">Get AI feedback</button>
+          <button class="btn ghost" id="helpBtn">I'm stuck — get AI help</button>
+          <button class="btn ghost" id="hintBtn">Reveal hint</button>
+          <button class="btn ghost" id="skipBtn">Next question</button>
+        </div>
+      </section>
+
+      <section class="feedback hidden" id="feedbackPanel">
+        <div class="score-header">
+          <div class="score-ring" id="scoreRing" style="--pct: 0">
+            <div class="score-inner">
+              <b id="scoreValue">0</b>
+              <span>/ 10</span>
+            </div>
+          </div>
+          <div class="score-copy">
+            <span class="eyebrow">Review complete</span>
+            <h2 id="feedbackVerdict">Verdict</h2>
+            <p id="feedbackSummary"></p>
+            <div class="review-meta">
+              <span id="reviewRole">Role</span>
+              <span class="dot">·</span>
+              <span id="reviewTime">Answered in 00:00</span>
+              <span class="dot">·</span>
+              <span id="reviewProvider">AI provider</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice hidden" id="degradedNotice"></div>
+
+        <div class="session-summary hidden" id="sessionSummary">
+          <div>
+            <span class="eyebrow">Session summary</span>
+            <h3 id="sessionSummaryTitle">Session complete</h3>
+            <p id="sessionSummaryText"></p>
+          </div>
+          <div class="session-bars" id="sessionBars"></div>
+        </div>
+
+        <div class="columns">
+          <div class="review-block strengths">
+            <h3>What worked</h3>
+            <ul id="strengthsList"></ul>
+          </div>
+          <div class="review-block gaps">
+            <h3>What to fix</h3>
+            <ul id="gapsList"></ul>
+          </div>
+        </div>
+
+        <details class="model-answer" id="modelAnswer">
+          <summary>Model answer</summary>
+          <pre id="modelAnswerText"></pre>
+        </details>
+
+        <div class="columns">
+          <div class="review-block">
+            <h3>Likely follow-ups</h3>
+            <ul id="followUpList"></ul>
+          </div>
+          <div class="review-block">
+            <h3>Practice next</h3>
+            <ul id="nextStepsList"></ul>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" id="nextBtn">Next question</button>
+          <button class="btn ghost" id="retryBtn">Retry this question</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
